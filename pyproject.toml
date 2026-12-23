@@ -29,8 +29,12 @@ dependencies = [
     "redis>=5",
     # PostgreSQL-backed search; lets ELASTICSEARCH_ENABLED be False. Pulls in
     # arches-modular-reports and arches-resource-sets. Keep package.json pins
-    # (arches_search etc.) at the matching release commits.
-    "arches-search>=0.1.0a23",
+    # (arches_search etc.) at the matching release commits. Pinned exactly:
+    # webpack compiles these packages' src from site-packages, and later
+    # alphas (modular-reports 2.1.0a6+) import components Arches 8.2.0a25 lacks.
+    "arches-search==0.1.0a23",
+    "arches-modular-reports==2.1.0a5",
+    "arches-resource-sets==0.1.0a4",
 ]
 version = "0.0.1"
 
