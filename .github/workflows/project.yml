@@ -2,7 +2,7 @@ name: Build Arches project
 run-name: Build Arches project
 on: [push]
 env:
-  ARCHES_BASE: ghcr.io/flaxandteal/arches-base:v8.2.0a25-v1
+  ARCHES_BASE: ghcr.io/flaxandteal/arches-base:v8.2.0a25-v2
   ARCHES_PROJECT: hazel
 jobs:
   Build-Arches:

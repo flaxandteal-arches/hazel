@@ -218,6 +218,9 @@ MIDDLEWARE = [
 ELASTICSEARCH_ENABLED = os.environ.get("ELASTICSEARCH_ENABLED", "True") not in (
     "False", "false", "0", "no", "No",
 )
+# Read with no default by 'manage.py arches_search reindex_database' and not
+# defined by core (issue-reports 2026-05-30-quartz-index-batch-size-missing-setting)
+INDEX_BATCH_SIZE = int(os.environ.get("INDEX_BATCH_SIZE", 500))
 
 # Gateway JWT for signed-in users (hazel/gate.py). Deployed instances get the
 # key and issuer from hazel-fluxcd; unset key disables the middleware.
